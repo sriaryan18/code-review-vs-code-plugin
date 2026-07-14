@@ -130,18 +130,25 @@ Notes: blocks with no text under them are simply ignored until you write somethi
 }
 ```
 
-## Install
+## Using it after cloning
 
-From a packaged `.vsix`:
+The extension isn't on the marketplace — you build and install it from source. One-time setup:
+
+**Prerequisites:** [Node.js](https://nodejs.org) 18+ (20+ recommended), VS Code 1.85+, and the `code` CLI on your PATH (in VS Code: `Cmd+Shift+P` → *Shell Command: Install 'code' command in PATH*).
 
 ```sh
-npm install
-npm run compile
-npx @vscode/vsce package --allow-missing-repository
-code --install-extension local-code-review-0.1.0.vsix
+git clone https://github.com/sriaryan18/code-review-vs-code-plugin.git
+cd code-review-vs-code-plugin
+npm install                                    # install dev dependencies
+npm run package                                # compile + build the .vsix
+code --install-extension local-code-review-*.vsix
 ```
 
-Or for development: open this folder in VS Code and press `F5` (launches an Extension Development Host).
+Then reload any open VS Code windows (`Cmd+Shift+P` → *Developer: Reload Window*). You're ready: open a repo, select some code, hit `Cmd+Alt+R` — you'll be prompted for a review name and your first comment is in. See [Quick start](#quick-start) above for the full flow.
+
+**Updating later:** `git pull`, then re-run `npm run package` and the `code --install-extension` line — the new version replaces the old one in place (your review files and GitHub token are untouched).
+
+**Hacking on it instead:** open the folder in VS Code and press `F5` — it launches an Extension Development Host with the extension loaded from source, no install needed. `npm run watch` keeps the build current while you edit, and `npm test` runs the integration suite (downloads a private copy of VS Code into `.vscode-test/` on first run).
 
 ## Known limitations
 

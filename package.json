@@ -1,0 +1,254 @@
+{
+  "name": "local-code-review",
+  "displayName": "Local Code Review",
+  "description": "Write PR review comments locally while reading code in VS Code — saved to a configurable file, exportable to Markdown, and submittable to GitHub PRs.",
+  "version": "0.4.0",
+  "publisher": "aryanshrivastava",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sriaryan18/code-review-vs-code-plugin.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "code review",
+    "pr",
+    "review comments",
+    "github"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeReview.newReview",
+        "title": "Start New Review",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.switchReview",
+        "title": "Switch Review",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.addComment",
+        "title": "Add Comment for Selection",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.addToDraft",
+        "title": "Add Selection to Review Draft",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.openDraft",
+        "title": "Open Review Draft File",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.exportMarkdown",
+        "title": "Export as Markdown",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.copyForAI",
+        "title": "Copy Review to Clipboard (Markdown)",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.submitToGitHub",
+        "title": "Submit Comments to GitHub PR",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.setGitHubToken",
+        "title": "Set GitHub Token",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.openReviewFile",
+        "title": "Open Review File (JSON)",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.reload",
+        "title": "Reload Comments from File",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.clearAll",
+        "title": "Delete All Comments",
+        "category": "Code Review"
+      },
+      {
+        "command": "codeReview.createThreadComment",
+        "title": "Add Review Comment",
+        "enablement": "commentController == localCodeReview"
+      },
+      {
+        "command": "codeReview.setPriority",
+        "title": "Set Priority",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "codeReview.editComment",
+        "title": "Edit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "codeReview.deleteComment",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codeReview.deleteThread",
+        "title": "Delete Thread",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codeReview.toggleResolved",
+        "title": "Toggle Resolved",
+        "icon": "$(check)"
+      },
+      {
+        "command": "codeReview.saveEdit",
+        "title": "Save"
+      },
+      {
+        "command": "codeReview.cancelEdit",
+        "title": "Cancel"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "codeReview.createThreadComment",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.setPriority",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.editComment",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.deleteComment",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.deleteThread",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.toggleResolved",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.saveEdit",
+          "when": "false"
+        },
+        {
+          "command": "codeReview.cancelEdit",
+          "when": "false"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "codeReview.createThreadComment",
+          "group": "inline",
+          "when": "commentController == localCodeReview"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "codeReview.toggleResolved",
+          "group": "navigation@1",
+          "when": "commentController == localCodeReview && commentThread == reviewThread"
+        },
+        {
+          "command": "codeReview.deleteThread",
+          "group": "navigation@2",
+          "when": "commentController == localCodeReview && commentThread == reviewThread"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "codeReview.setPriority",
+          "group": "inline@1",
+          "when": "commentController == localCodeReview && comment == reviewComment"
+        },
+        {
+          "command": "codeReview.editComment",
+          "group": "inline@2",
+          "when": "commentController == localCodeReview && comment == reviewComment"
+        },
+        {
+          "command": "codeReview.deleteComment",
+          "group": "inline@3",
+          "when": "commentController == localCodeReview && comment == reviewComment"
+        }
+      ],
+      "comments/comment/context": [
+        {
+          "command": "codeReview.cancelEdit",
+          "group": "inline@1",
+          "when": "commentController == localCodeReview"
+        },
+        {
+          "command": "codeReview.saveEdit",
+          "group": "inline@2",
+          "when": "commentController == localCodeReview"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codeReview.addComment",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeReview.addToDraft",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Local Code Review",
+      "properties": {
+        "codeReview.reviewsFolder": {
+          "type": "string",
+          "default": ".code-review",
+          "description": "Folder where review files are created. Each named review produces <name>.json (comments), <name>.draft.md (draft), and <name>.md (Markdown export) in this folder. Relative paths resolve against the workspace root; absolute paths and ~ are supported."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository",
+    "test": "npm run compile && node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^2.32.0",
+    "mocha": "^10.4.0",
+    "typescript": "^5.4.5"
+  }
+}
